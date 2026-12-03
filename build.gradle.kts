@@ -1,6 +1,6 @@
 plugins {
     java
-    id("xyz.wagyourtail.unimined") version "2.1.0"
+    id("xyz.wagyourtail.unimined") version "2.1.1"
 }
 
 java {
