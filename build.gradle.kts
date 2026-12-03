@@ -1,6 +1,6 @@
 plugins {
     java
-    id("xyz.wagyourtail.unimined") version "2.0.2"
+    id("xyz.wagyourtail.unimined") version "2.1.0"
 }
 
 
@@ -11,15 +11,15 @@ repositories {
 
 unimined {
     bta {
-        version = providers.gradleProperty("minecraft_version").get()
+        version.set(providers.gradleProperty("minecraft_version"))
         side = xyz.wagyourtail.unimined.api.spec.Side.MERGED
-        loader("bta-babric", "0.18.4-bta.11")
+        loader("bta-babric", providers.gradleProperty("bta_babric_version").get())
     }
 
     mod {
-        id = providers.gradleProperty("modid").get()
+        id.set(providers.gradleProperty("modid"))
         name = "examplemod"
-        version = providers.gradleProperty("version").get()
+        version.set(providers.gradleProperty("version"))
         loader("bta-babric") {}
 
     }
