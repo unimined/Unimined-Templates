@@ -1,6 +1,6 @@
 plugins {
     java
-    id("xyz.wagyourtail.unimined") version "2.0.2"
+    id("xyz.wagyourtail.unimined") version "2.1.0"
 }
 
 
@@ -12,14 +12,16 @@ repositories {
 
 unimined {
     minecraft {
-        version = providers.gradleProperty("minecraft_version").get()
+        version.set(providers.gradleProperty("minecraft_version"))
 
-        loader("fabric", providers.gradleProperty("fabric_version").get())
+        fabric(providers.gradleProperty("fabric_version").get())
 
     }
 }
 
 dependencies {
     implementation(project(":common"))
-    // modImplementation("maven:coord") — remapped mods
+    // modImplementation("maven:coord") — remapped mods; also
+    // modApi/modCompileOnly/modCompileOnlyApi/modRuntimeOnly/
+    // modLocalRuntime — see the dependency vocabulary docs
 }
