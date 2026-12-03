@@ -1,28 +1,28 @@
 plugins {
     java
-    id("xyz.wagyourtail.unimined") version "2.0.2"
+    id("xyz.wagyourtail.unimined") version "2.1.0"
 }
 
 
 repositories {
     mavenCentral()
-
+    maven("https://maven.wagyourtail.xyz/releases/")
 }
 
 unimined {
     minecraft {
-        version = providers.gradleProperty("minecraft_version").get()
+        version.set(providers.gradleProperty("minecraft_version"))
         side = xyz.wagyourtail.unimined.api.spec.Side.CLIENT
-        loader("fg1", providers.gradleProperty("fg1_version").get())
+        fg1(providers.gradleProperty("fg1_version").get())
         mappings {
             mcp(providers.gradleProperty("mcp_channel").get(), providers.gradleProperty("mcp_version").get())
         }
     }
 
     mod {
-        id = providers.gradleProperty("modid").get()
+        id.set(providers.gradleProperty("modid"))
         name = "examplemod"
-        version = providers.gradleProperty("version").get()
+        version.set(providers.gradleProperty("version"))
         loader("fg1") {}
 
     }
