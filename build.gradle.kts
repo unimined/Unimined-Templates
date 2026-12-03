@@ -1,6 +1,6 @@
 plugins {
     java
-    id("xyz.wagyourtail.unimined") version "2.0.2"
+    id("xyz.wagyourtail.unimined") version "2.1.0"
 }
 
 
@@ -11,14 +11,14 @@ repositories {
 
 unimined {
     bta {
-        version = providers.gradleProperty("minecraft_version").get()
+        version.set(providers.gradleProperty("minecraft_version"))
 
     }
 
     mod {
-        id = providers.gradleProperty("modid").get()
+        id.set(providers.gradleProperty("modid"))
         name = "examplemod"
-        version = providers.gradleProperty("version").get()
+        version.set(providers.gradleProperty("version"))
 
     }
 }
